@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:qi_machine_round_app/presentation/widgets/post_shimmer.dart';
 import '../../data/repositories/posts_repository.dart';
 import '../../logic/posts_bloc/posts_bloc.dart';
 import '../widgets/post_item.dart';
@@ -28,7 +29,7 @@ class _PostsScreenState extends State<PostsScreen> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
-    final thresholdPixels = 200.0; // when within 200px of bottom, load more
+    final thresholdPixels = 200.0;
     final maxScroll = _scrollController.position.maxScrollExtent;
     final current = _scrollController.position.pixels;
     if (maxScroll - current <= thresholdPixels) {
@@ -45,7 +46,6 @@ class _PostsScreenState extends State<PostsScreen> {
 
   Future<void> _onRefresh() async {
     _postsBloc.add(RefreshPosts());
-    // wait until refresh completes
     await _postsBloc.stream.firstWhere((state) => state is! PostsLoading);
   }
 
@@ -58,9 +58,10 @@ class _PostsScreenState extends State<PostsScreen> {
         body: BlocBuilder<PostsBloc, PostsState>(
           builder: (context, state) {
             if (state is PostsInitial || state is PostsLoading) {
-              // initial load
-              return const Center(
-                child: LoadingIndicator(text: 'Loading posts...'),
+              return ListView.builder(
+                itemCount: 12,
+                itemBuilder: (context, index) =>
+                    Column(children: [PostShimmer(), Divider(height: 1)]),
               );
             } else if (state is PostsError) {
               return Center(
@@ -101,7 +102,6 @@ class _PostsScreenState extends State<PostsScreen> {
                         ],
                       );
                     } else {
-                      // bottom loader
                       return const LoadingIndicator(
                         text: 'Loading more posts...',
                       );
@@ -110,7 +110,6 @@ class _PostsScreenState extends State<PostsScreen> {
                 ),
               );
             } else {
-              // fallback
               return const SizedBox.shrink();
             }
           },
