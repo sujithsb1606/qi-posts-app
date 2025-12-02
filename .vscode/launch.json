@@ -4,20 +4,19 @@
   // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
-  
     {
-      "name": "qualhon_machine_round_app",
+      "name": "qi_machine_round_app",
       "request": "launch",
       "type": "dart"
     },
     {
-      "name": "qualhon_machine_round_app (profile mode)",
+      "name": "qi_machine_round_app (profile mode)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "profile"
     },
     {
-      "name": "qualhon_machine_round_app (release mode)",
+      "name": "qi_machine_round_app (release mode)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "release"

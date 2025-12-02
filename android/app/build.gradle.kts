@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.qualhon_machine_round_app"
+    namespace = "com.example.qi_machine_round_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.qualhon_machine_round_app"
+        applicationId = "com.example.qi_machine_round_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

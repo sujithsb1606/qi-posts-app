@@ -1,4 +1,4 @@
-# qualhon_machine_round_app
+# qi_machine_round_app
 
 A new Flutter project.
 
