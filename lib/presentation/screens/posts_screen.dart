@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:qi_machine_round_app/presentation/screens/post_details_screen.dart';
 import 'package:qi_machine_round_app/presentation/widgets/post_shimmer.dart';
 import '../../data/repositories/posts_repository.dart';
 import '../../logic/posts_bloc/posts_bloc.dart';
@@ -95,11 +96,22 @@ class _PostsScreenState extends State<PostsScreen> {
                   itemCount: posts.length + (hasMore ? 1 : 0),
                   itemBuilder: (context, index) {
                     if (index < posts.length) {
-                      return Column(
-                        children: [
-                          PostItem(post: posts[index]),
-                          const Divider(height: 1),
-                        ],
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  PostDetailsScreen(post: posts[index]),
+                            ),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            PostItem(post: posts[index]),
+                            const Divider(height: 1),
+                          ],
+                        ),
                       );
                     } else {
                       return const LoadingIndicator(
